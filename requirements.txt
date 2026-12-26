@@ -1,0 +1,7 @@
+python-dotenv
+openai>=2,<3
+pydantic>=2,<3
+numpy
+faiss-cpu
+pinecone>=8,<9
+langsmith>=0.18.3,<1

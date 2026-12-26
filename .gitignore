@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Per-activity logs and rotated backups
+logs/
+week_*/*/output/
