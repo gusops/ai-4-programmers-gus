@@ -69,7 +69,7 @@ Activity extraction separates several actions in free-form writing. Classificati
 
 ## 5. One or two sample prompts, expected responses, and output formats
 
-Draft journal prompt
+### Sample prompt 1 — A short entry with a future plan
 
 > Extract each distinct completed activity from the journal entry. Use the seven life aspect definitions above to choose exactly one aspect per activity. Ignore future intentions. Return JSON with an activities array. Return an empty array if nothing was completed.
 >
@@ -87,6 +87,28 @@ Expected response
 ```
 
 For “Tomorrow I want to go running,” the expected response is `{"activities":[]}`.
+
+### Sample prompt 2 — A full day with several activities
+
+> Extract each distinct completed activity from the journal entry. Use the seven life aspect definitions above to choose exactly one aspect per activity. Ignore future intentions. Return JSON with an activities array.
+>
+> Journal entry “I woke up feeling a little scattered, so I spent ten minutes meditating before the kids got up. At lunch I caught up with my old friend Maya over coffee. We hadn't seen each other since she moved across town, and it felt good to laugh together again.
+>
+> After work I swam a few laps at the community pool. Back home, I transferred $50 into our emergency fund. The best part of the day was reading the last chapter of a mystery to my daughter at bedtime. She knew who did it all along! Tomorrow I want to call my dad and plan a weekend visit.”
+
+Expected response
+
+```json
+{
+  "activities": [
+    { "description": "Meditated for ten minutes", "category": "faith" },
+    { "description": "Caught up with Maya over coffee", "category": "friendship" },
+    { "description": "Swam laps at the community pool", "category": "health" },
+    { "description": "Transferred $50 into the emergency fund", "category": "wealth" },
+    { "description": "Read a bedtime story to my daughter", "category": "love" }
+  ]
+}
+```
 
 ## 6. Evaluation strategy, test cases, success metrics, and user feedback
 
