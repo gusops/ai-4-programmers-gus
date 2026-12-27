@@ -15,17 +15,6 @@ The [Option 2 memo](../README.md) contains the full product definition and both 
 
 Build the manual journal, correction controls and dashboard together first so a writer can verify a complete day without model access. Then connect extraction and retry handling. Run the evaluation before a pilot.
 
-## How the coursework informs implementation
-
-| Source | Application |
-|---|---|
-| [Week 1 classification](../week_1/movie_review_sentiment/movie_review_sentiment.py) | Constrain predictions to known labels. |
-| [Week 2 extraction](../week_2/recipe_ingredients/main.py) | Parse nested records. Unlike a recipe with missing ingredients, a journal with zero actions can be valid. |
-| [Week 3 retrieval](../week_3/shareholder_letters/main.py) | Defer retrieval. The definitions fit in one prompt and SQL answers the dashboard queries. |
-| [Week 4 scoring](../week_4/evaluation/evaluation.py) and [tracing](../week_4/observability/main.py) | Score labels exactly after matching events by meaning. Trace only synthetic examples in LangSmith. |
-| [Week 5 review](../week_5/HITL/trip_planner.py) and [parser](../week_5/structured.py) | Let writers replace a prediction. Keep one structured call per attempt. |
-| [Shared runtime](../common/runtime.py) | Reuse the error-code approach. Avoid writing raw production results to local exercise files. |
-
 ## Working assumptions
 
 - AI processing is opt-in. A valid result counts immediately and remains editable. Manual pages can be saved before adding actions.

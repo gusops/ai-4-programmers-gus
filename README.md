@@ -70,11 +70,11 @@ Day means today. Week starts Monday. Longer periods start on the first day of th
 
 ## Where AI helps
 
-| Course technique | Design choice |
+| AI technique | Design choice |
 | --- | --- |
-| Prompt engineering and [structured output](week_2/README.md) | People describe the same action in many ways. Give the model the seven definitions and require typed records so the API can reject unknown categories before saving. |
-| [Evaluation and observability](week_4/README.md) | Compare model versions on labeled examples. The news exercise penalized a correct paraphrase, so reviewers match activities by meaning and score category codes exactly. |
-| [Chaining and human review](week_5/README.md) | Start with one extraction and classification call to limit latency and failure points. Let the writer correct the result because only they know why an activity mattered. |
+| Prompt engineering and structured output | People describe the same action in many ways. Give the model the seven definitions and require typed records so the API can reject unknown categories before saving. |
+| Evaluation and observability | Compare model versions on labeled examples. To allow accurate paraphrases, reviewers match activities by meaning and score category codes exactly. |
+| Human review | Start with one extraction and classification call to limit latency and failure points. Let the writer correct the result because only they know why an activity mattered. |
 
 The seven definitions fit in the prompt. Retrieving old journal pages would expose more personal text without helping the API count activities. SQL handles dates, totals and ties.
 
@@ -131,7 +131,7 @@ Expected response
 
 1. **Build the private journal first.** React obtains a Google ID token. A FastAPI backend verifies its signature, issuer, audience and expiry, maps the Google subject to an internal user ID and issues a secure, HTTP-only session cookie. Protect writes against cross-site requests. Use PostgreSQL for users, entries and activities. Implement manual logging and test account isolation before adding AI.
 2. **Save before classification.** `POST /entries` accepts mode, date, text, processing choice and a client-generated request ID. Reject blank input or more than 5,000 Unicode code points with an editable error. Save AI entries as `pending` and manual entries as `review`. An identical request from the same owner returns the existing entry. Reusing the request ID with different input returns HTTP 409.
-3. **Classify and validate.** The worker atomically claims a `pending` entry, sets it to `processing` and assigns a new attempt ID with a 30-second lease. Start with `gpt-4o-mini`, the candidate used in the weekly exercises, through the OpenAI Python SDK. Parse the response with a strict Pydantic schema. In one transaction, insert the validated activities and mark the entry `complete` only if it is still `processing`, the attempt ID matches and the lease has not expired. Discard late results so they cannot overwrite manual changes.
+3. **Classify and validate.** The worker atomically claims a `pending` entry, sets it to `processing` and assigns a new attempt ID with a 30-second lease. Start with `gpt-4o-mini` through the OpenAI Python SDK. Parse the response with a strict Pydantic schema. In one transaction, insert the validated activities and mark the entry `complete` only if it is still `processing`, the attempt ID matches and the lease has not expired. Discard late results so they cannot overwrite manual changes.
 4. **Show the result.** React polls `GET /entries/{id}` until processing finishes, fails or needs review. `GET /entries` includes empty and failed pages. `PATCH /activities/{id}` changes a description or category. Users can add missed actions and remove false positives. Preserve the original predicted category separately for correction metrics.
 5. **Calculate the dashboard.** `GET /dashboard?period=week` joins the seven fixed aspects to the signed-in user's activities. Use a filtered count for the requested dates and an unfiltered maximum entry date per aspect. Refresh after each change. Test the full workflow with synthetic entries before a pilot.
 
@@ -201,9 +201,9 @@ A future version could ask users whether they want to track duration or personal
 
 ---
 
-## Course exercises
+## Independent course samples
 
-Personal solutions based on the ai-programmers course starters and sample data. See each week's README for commands.
+The weekly folders contain independent exercises based on course starter code and sample data. Life Compass has no dependencies on these examples. The setup steps below apply only to the samples. See each week's README for commands.
 
 | Week | Activities |
 | --- | --- |
@@ -211,10 +211,9 @@ Personal solutions based on the ai-programmers course starters and sample data. 
 | 2 | [Recipe ingredients](week_2/README.md) |
 | 3 | [Embeddings and shareholder letter retrieval](week_3/README.md) |
 | 4 | [Observability and evaluation](week_4/README.md) |
-| 5 | [Chaining and human review](week_5/README.md) |
-| Final | [Life Compass proposal](#life-compass) |
+| 5 | Human review |
 
-### Local setup
+### Local setup for course samples
 
 These Windows commands select standard Python 3.14 with the Python launcher. Run the weekly commands from this repository root.
 Each script writes timing and error logs to the console and its own ignored `logs/` folder.
