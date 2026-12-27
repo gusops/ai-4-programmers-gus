@@ -4,7 +4,7 @@
 
 Life Compass turns a private journal entry into an editable record of completed activities across seven aspects of life. The examples below show expected behavior. The application and evaluation are proposed work.
 
-See the [implementation plan and feature specifications](final_project/project-plan.md) for the proposed build sequence and test cases.
+See the [delivery plan](final_project/project-plan.md) for the proposed build sequence and [specifications and agent skills](#specifications-and-agent-skills) for how a developer would implement and verify each feature.
 
 ## Who would use it?
 
@@ -198,6 +198,41 @@ Counting each activity once keeps totals easy to interpret, but a walk with a fr
 **V2 privacy feature.** Use AI to detect sensitive information, preview a redacted journal entry and ask whether the user wants to save that version. Before implementation, decide how to protect the original text during screening, since a remote AI provider could receive it before redaction.
 
 A future version could ask users whether they want to track duration or personal goals. Keep the first release focused on recorded actions and avoid inferring well-being from a low count.
+
+---
+
+## Specifications and agent skills
+
+The six feature specifications define what Life Compass should do. Each includes inputs, outputs, rules, test cases and implementation constraints. The seven agent skills give an AI coding assistant instructions for specific development tasks. The [project instructions](final_project/AGENTS.md) tie them together and set shared rules for privacy, synthetic test data and reporting results.
+
+### Feature specifications
+
+| Specification | What to verify during implementation |
+| --- | --- |
+| [Private journal](final_project/specs/journal.md) | Save the entry before classification, prevent duplicate saves and keep manual entries out of the AI workflow. |
+| [Activity corrections](final_project/specs/review.md) | Let the owner add, edit or remove activities while preserving the original journal page. |
+| [Dashboard](final_project/specs/dashboard.md) | Count activities within the selected period, include ties at zero and calculate last recorded dates across all time. |
+| [Classification](final_project/specs/classification.md) | Extract completed actions, exclude future plans and assign one valid category to each action. |
+| [Processing and retries](final_project/specs/processing.md) | Retry temporary failures within the allowed limit and discard late responses after a manual correction. |
+| [AI evaluation](final_project/specs/evaluation.md) | Compare each model and prompt candidate against the release targets on held-out fictional entries. |
+
+### Agent skills
+
+| Skill | When to use it |
+| --- | --- |
+| [Feature specifications](.agents/skills/compass-spec/SKILL.md) | Before coding, define the behavior, API contract and acceptance cases in the relevant spec. |
+| [Test scaffolding](.agents/skills/compass-tests/SKILL.md) | Turn acceptance cases into tests with fictional data, including boundary and failure cases. |
+| [Code review](.agents/skills/compass-review/SKILL.md) | Compare a change with its spec and check for regressions, missing tests and exposure of private data. |
+| [AI evaluation](.agents/skills/compass-evaluation/SKILL.md) | When a prompt or model changes, check dataset separation, score each run and document the release decision. |
+| [Documentation](.agents/skills/compass-docs/SKILL.md) | Update guides and examples while distinguishing proposed behavior from measured results. |
+| [Commit messages](.agents/skills/compass-commits/SKILL.md) | Summarize one coherent change and identify the affected feature. |
+| [Pull requests](.agents/skills/compass-pr/SKILL.md) | Give reviewers the reason for the change, verification evidence and remaining risks. |
+
+### Example workflow
+
+Suppose a writer changes a walk from Health to Friendship, but the dashboard still counts it under Health. A developer would use the activity corrections and dashboard specs to confirm the expected result, then ask the coding assistant to follow the test scaffolding skill and reproduce the bug with a fictional entry.
+
+After implementing the fix, the developer would run the test and use the code review skill to check that Health loses one count, Friendship gains one and the total stays the same. The pull request would include the test result and any checks still outstanding.
 
 ---
 
