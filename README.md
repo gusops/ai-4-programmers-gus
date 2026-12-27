@@ -228,6 +228,48 @@ The six feature specifications define what Life Compass should do. Each includes
 | [Commit messages](.agents/skills/compass-commits/SKILL.md) | Summarize one coherent change and identify the affected feature. |
 | [Pull requests](.agents/skills/compass-pr/SKILL.md) | Give reviewers the reason for the change, verification evidence and remaining risks. |
 
+### AI-assisted development workflow
+
+In this proposed developer-supervised workflow, the developer would define the task, approve any changes to expected behavior and decide whether to accept the implementation. The coding agent in the IDE would read skills for task-specific instructions and consult specifications for expected behavior and acceptance criteria. Both are Markdown documents. The agent would use IDE tools to edit files and run checks.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Dev as Developer
+    participant AI as IDE coding agent
+    participant Skills as Agent skills
+    participant Specs as Specifications
+
+    Dev->>AI: Request a feature or bug fix
+    AI->>Specs: Read the relevant specification if available
+    opt New or changed requirements
+        AI->>Skills: Read compass-spec
+        AI->>Specs: Draft or revise the specification
+        AI->>Dev: Present proposed behavior and acceptance cases
+        Dev->>AI: Approve the specification before coding
+    end
+
+    AI->>Skills: Read compass-tests
+    AI->>Specs: Check acceptance cases
+    AI->>AI: Write tests and implement the change
+    AI->>Skills: Read compass-review
+    AI->>Specs: Compare the change with expected behavior
+    AI->>AI: Review the changes and run tests
+
+    opt Model or prompt changes
+        AI->>Skills: Read compass-evaluation
+        AI->>AI: Run evaluations and check release targets
+    end
+    opt Documentation changes
+        AI->>Skills: Read compass-docs
+        AI->>AI: Update guides and examples
+    end
+
+    AI->>Skills: Read compass-commits and compass-pr
+    AI->>Dev: Present changes, check results and draft commit and PR text
+    Dev->>Dev: Review evidence and approve or request revisions
+```
+
 ### Example workflow
 
 Suppose a writer changes a walk from Health to Friendship, but the dashboard still counts it under Health. A developer would use the activity corrections and dashboard specs to confirm the expected result, then ask the coding assistant to follow the test scaffolding skill and reproduce the bug with a fictional entry.
