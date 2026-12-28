@@ -1,0 +1,4 @@
+migration:
+  enabled: true
+  mode: simulated
+  notifications: capture

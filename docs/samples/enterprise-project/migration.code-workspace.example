@@ -1,0 +1,8 @@
+{
+  "folders": [
+    { "name": "common", "path": "." },
+    { "name": "react", "path": "../migration-react" },
+    { "name": "api", "path": "../migration-api" },
+    { "name": "batch", "path": "../migration-batch" }
+  ]
+}

@@ -1,0 +1,29 @@
+# Synthetic example for the proposed sibling checkouts. No repositories are fetched.
+system: migration-platform
+mode: example
+coordinationRoot: common
+repositories:
+  common:
+    purpose: development-only
+    owner: framework-maintainers
+    dependsOn: []
+  react:
+    purpose: frontend
+    owner: ui-team
+    agent: react-developer
+    dependsOn: [api]
+  api:
+    purpose: request-service
+    owner: services-team
+    agent: api-developer
+    dependsOn: []
+  batch:
+    purpose: migration-worker
+    owner: processing-team
+    agent: batch-developer
+    dependsOn: []
+# Edges describe assumed application dependencies, not Git or tool dependencies.
+# Dispatch ownership is unresolved in the REQ-001 exercise.
+openQuestions:
+  - How does the API hand off accepted work to the worker?
+# Folder paths live in the workspace file. Record actual revisions per change.

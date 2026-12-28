@@ -1,0 +1,11 @@
+fixture: true
+finding: DEMO-001
+ecosystem: maven
+coordinate: invalid.example:demo-library
+resolved: "2.4.1"
+publishedFix: "2.4.3"
+source: corporate-maven
+inventory: authoritative-for-exercise
+availableVersions: ["2.4.1", "2.4.2"]
+approved: null
+compatible: null

@@ -1,0 +1,19 @@
+# Deliberately non-routable examples. Never use this file to configure a client.
+mode: fixture-only
+registries:
+  maven:
+    id: corporate-maven
+    url: https://maven.example.invalid/repository/approved
+  npm:
+    id: corporate-npm
+    url: https://npm.example.invalid/approved/
+  container:
+    id: corporate-images
+    url: https://images.example.invalid/
+publicFallback: false
+manualArtifactInstallation: false
+allowForcedUpgrades: false
+allowMirrorOverrides: false
+onConfirmedMissingFix: BLOCKED_REPOSITORY
+onUnknownAvailability: AVAILABILITY_UNVERIFIED
+synchronizationOwner: Artifact management

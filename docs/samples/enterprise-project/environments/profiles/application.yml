@@ -1,0 +1,4 @@
+migration:
+  enabled: false
+  mode: disabled
+  notifications: disabled

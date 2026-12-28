@@ -1,0 +1,24 @@
+# Fictional classroom policy. Replace with reviewed values in the target repository.
+organization: Example Migration Services
+revision: demo-1
+owner: Engineering governance
+scope: synthetic-exercises-only
+ai:
+  customerSourceAuthorized: false
+  productionDataAllowed: false
+  allowedForSyntheticExamples: [GPT-6 Luna, Claude Sonnet 5.6]
+  unapprovedFallback: prohibited
+  externalUploads: prohibited
+standards:
+  existingPatterns: preferred
+  newTechnology: approval-required
+  dependencyScanning: required
+  serverAuthorization: required
+  sensitiveLogging: prohibited
+  productionAccessByAgents: prohibited
+  maskedTestData: required
+  automatedDeploymentByAgents: prohibited
+exceptions:
+  decisionOwner: Enterprise risk authority
+  requiredEvidence: [scope, decisionReference, approver, expiresAt]
+  agentApproval: prohibited

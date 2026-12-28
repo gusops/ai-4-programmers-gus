@@ -1,0 +1,5 @@
+copilot_starter_check:
+  stage: test
+  script:
+    - python tools/check_starter.py
+    - python -m unittest discover -s tools -p "test_*.py"
